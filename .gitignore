@@ -1,0 +1,6 @@
+# No subir nunca ROMs
+*.sfc
+*.smc
+*.fig
+*.srm
+*.zip
