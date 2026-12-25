@@ -47,4 +47,6 @@ Es una beta. Se ha probado en emulador (Snes9x), pero no a dos jugadores ni en u
 - Juego original: TOSE / Namco
 - Obra original: Yoshihiro Togashi
 
+Publicado con el permiso de [Retch](https://github.com/RetchERez/yu-yu-hakusho-final-english).
+
 Traducción de aficionados, no oficial y sin ánimo de lucro, sin relación con los titulares de los derechos ni respaldo por su parte. Prohibida su venta.
