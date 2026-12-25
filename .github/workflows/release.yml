@@ -1,7 +1,8 @@
 name: Release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['.github/release-notes.md', '.github/workflows/release.yml']
 permissions:
   contents: write
 jobs:
@@ -12,6 +13,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" YuYuHakushoFinal_ES_sobre_inglesa_v1.1.ips \
+          gh release view v0.1-beta1 >/dev/null 2>&1 && exit 0
+          gh release create v0.1-beta1 YuYuHakushoFinal_ES_sobre_inglesa_v1.1.ips \
             --title "Beta 1: traducción al castellano" \
-            --notes-file .github/release-notes.md --prerelease
+            --notes-file .github/release-notes.md --prerelease --target "$GITHUB_SHA"
