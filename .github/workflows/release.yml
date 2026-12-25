@@ -13,7 +13,11 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v0.1-beta1 >/dev/null 2>&1 && exit 0
-          gh release create v0.1-beta1 YuYuHakushoFinal_ES_sobre_inglesa_v1.1.ips \
+          if gh release view v0.1-beta1 >/dev/null 2>&1; then
+            gh release upload v0.1-beta1 YuYuHakushoFinal_ES_sobre_inglesa_v1.2.ips YuYuHakushoFinal_ES_sobre_inglesa_v1.1.ips --clobber
+            gh release edit v0.1-beta1 --notes-file .github/release-notes.md
+            exit 0
+          fi
+          gh release create v0.1-beta1 YuYuHakushoFinal_ES_sobre_inglesa_v1.2.ips YuYuHakushoFinal_ES_sobre_inglesa_v1.1.ips \
             --title "Beta 1: traducción al castellano" \
             --notes-file .github/release-notes.md --prerelease --target "$GITHUB_SHA"
